@@ -10,7 +10,7 @@ Run from the repo root::
     python gender_voice_classification/train_voice.py
 
 Data: "Gender Recognition by Voice" (Kory Becker / primaryobjects),
-https://github.com/primaryobjects/voice-gender — 3,168 voice samples
+https://github.com/primaryobjects/voice-gender - 3,168 voice samples
 with 20 acoustic features each, 1,584 male / 1,584 female. The bundled
 CSVs are a stratified train/test split (2,122 / 1,046, random_state=42)
 of the full file, with the label encoded as 0 = male, 1 = female;
