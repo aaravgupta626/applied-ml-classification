@@ -21,7 +21,7 @@ up, and the results re-verified by a fresh run (December 2026).
 
 A **pulsar** is a rapidly rotating neutron star. Its beam of radio
 emission sweeps past Earth once per rotation, producing a regular pulse
-— which makes pulsars useful probes of space-time, the interstellar
+- which makes pulsars useful probes of space-time, the interstellar
 medium, and extreme states of matter. Surveys like the High Time
 Resolution Universe Survey (HTRU) record thousands of candidate
 signals, but almost all of them are radio frequency interference (RFI)
@@ -30,26 +30,26 @@ so candidates are classified automatically from statistics of their
 folded pulse profile and dispersion-measure (DM-SNR) curve.
 
 The task is binary classification: real pulsar (`1`) vs. RFI/noise
-(`0`). The catch is the imbalance — only about 9% of candidates are
-real pulsars — so overall accuracy is misleading on its own. What
+(`0`). The catch is the imbalance - only about 9% of candidates are
+real pulsars - so overall accuracy is misleading on its own. What
 matters is how many real pulsars the model finds (**recall**) and how
 many of its pulsar calls are right (**precision**).
 
 ### Method
 
-- **Data:** HTRU2 — 17,898 candidates, each with 8 continuous features
+- **Data:** HTRU2 - 17,898 candidates, each with 8 continuous features
   (mean, standard deviation, excess kurtosis and skewness of the
   integrated pulse profile, plus the same four statistics of the
   DM-SNR curve) and a class label. No missing values.
 - **Split:** 11,991 train / 5,907 test (stratified; train has 1,098
   pulsars, test has 541).
-- **Model:** `XGBClassifier` with library defaults — no tuning.
+- **Model:** `XGBClassifier` with library defaults - no tuning.
   Gradient-boosted trees suit the skewed, heavy-tailed profile
   statistics without any scaling.
 - **Evaluation:** confusion matrix and classification report on the
   held-out test set, plus XGBoost feature importances.
 
-### Results — verified by re-run, December 2026
+### Results - verified by re-run, December 2026
 
 Re-ran end to end on the bundled data (see "Reproducibility" below for
 why the split differs from the original):
@@ -69,7 +69,7 @@ Confusion matrix (rows = actual, columns = predicted):
 
 467 of 541 real pulsars found, 74 missed, 46 noise candidates falsely
 flagged. The original 2020 run (on the original train/test files,
-which no longer exist — see below) reported the same picture:
+which no longer exist - see below) reported the same picture:
 accuracy 0.98, pulsar precision 0.93 / recall 0.84, confusion matrix
 `[[5348, 33], [82, 444]]`.
 
@@ -83,7 +83,7 @@ folded pulse profile is carries most of the signal.
 - **Handle the imbalance properly.** The model's main failure mode is
   missed pulsars (74 false negatives vs. 46 false positives). Try
   `scale_pos_weight`, class-weighted sampling, or threshold tuning on
-  the predicted probabilities — and judge by pulsar recall / PR-AUC
+  the predicted probabilities - and judge by pulsar recall / PR-AUC
   rather than accuracy.
 - **Tune the model.** A small grid over `max_depth`, `learning_rate`
   and `n_estimators`, with cross-validation, instead of the defaults.
@@ -100,8 +100,8 @@ folded pulse profile is carries most of the signal.
 
 ### The question
 
-Male and female voices differ systematically in their acoustics —
-fundamental frequency, spectral shape, formants — because of
+Male and female voices differ systematically in their acoustics -
+fundamental frequency, spectral shape, formants - because of
 differences in vocal-fold length and vocal-tract size. Given only
 numerical summaries of a voice recording (no audio, no words), can a
 classifier tell whether the speaker is male or female?
@@ -116,7 +116,7 @@ classifier tell whether the speaker is male or female?
   missing values. Classes are balanced: 1,584 male / 1,584 female.
 - **Split:** 2,122 train / 1,046 test (stratified; 1,061 per class in
   train, 523 per class in test).
-- **Model:** `RandomForestClassifier` with 50 trees — an ensemble of
+- **Model:** `RandomForestClassifier` with 50 trees - an ensemble of
   decision trees, each trained on a bootstrap sample with a random
   subset of features at each split, voting on the final label. Random
   forests handle the correlated acoustic features well and need no
@@ -124,7 +124,7 @@ classifier tell whether the speaker is male or female?
 - **Evaluation:** confusion matrix and classification report on the
   held-out test set, plus feature importances.
 
-### Results — verified by re-run, December 2026
+### Results - verified by re-run, December 2026
 
 | | Precision | Recall | F1 | Support |
 |---|---|---|---|---|
@@ -145,14 +145,14 @@ original 2020 run reported essentially the same result: accuracy
 0.97–0.99 for both classes.
 
 The most important feature is **mean fundamental frequency
-(`meanfun`, 0.32)**, as expected — adult male voices typically sit
-around 85–155 Hz and female voices around 165–255 Hz — followed by
+(`meanfun`, 0.32)**, as expected - adult male voices typically sit
+around 85–155 Hz and female voices around 165–255 Hz - followed by
 `IQR` (0.23) and `Q25` (0.14).
 
 ### What I'd do next
 
 - **Test on genuinely new voices**, not just a held-out split of the
-  same corpora — the dataset mixes four speech corpora, and a
+  same corpora - the dataset mixes four speech corpora, and a
   corpus-wise split would test whether the model generalises across
   recording conditions.
 - **Try a simpler model.** A single threshold on `meanfun` is the
@@ -160,7 +160,7 @@ around 85–155 Hz and female voices around 165–255 Hz — followed by
   frequency range); comparing the forest against that baseline would
   show what the other 19 features actually add.
 - **Check the errors.** The 22 misclassified voices are the
-  interesting cases — are they ambiguous even to a human listener, or
+  interesting cases - are they ambiguous even to a human listener, or
   is there a systematic pattern (e.g. a particular corpus)?
 - **More trees / tuned depth.** 50 trees was the original choice;
   check whether more trees or a tuned `max_depth` changes anything
@@ -197,7 +197,7 @@ The data files in `data/` are bundled with the repo (2.7 MB total):
 
 **Why the splits are fresh:** the original projects loaded their
 train/test CSVs from an S3 bucket (`student-datasets-bucket`) that no
-longer exists — every URL now returns `NoSuchBucket`. So the bundled
+longer exists - every URL now returns `NoSuchBucket`. So the bundled
 files were rebuilt from the same upstream datasets (the full HTRU2
 file from UCI and the full `voice.csv` from GitHub) and re-split with
 a stratified split matching the original sizes
@@ -206,7 +206,7 @@ files' known totals: HTRU2 has 17,898 rows with 1,639 pulsars
 (11,991 + 5,907; 1,113 + 526 in the original split), and the voice
 file has 3,168 rows, 1,584 per class (2,122 + 1,046). The exact
 original row assignments are unrecoverable, so the re-run numbers
-above are from the new split — but they match the original saved
+above are from the new split - but they match the original saved
 results closely (see each section), which is the point of the check.
 
 To reproduce the bundled files from the upstream sources:
