@@ -4,17 +4,17 @@ The original train/test CSVs for these projects were hosted on an S3
 bucket (``student-datasets-bucket``) that no longer exists, so the
 bundled files in ``data/`` were rebuilt from the same upstream sources:
 
-* Pulsar — HTRU2, UCI Machine Learning Repository:
+* Pulsar - HTRU2, UCI Machine Learning Repository:
   https://archive.ics.uci.edu/static/public/372/htru2.zip
   (17,898 rows: 16,259 non-pulsars, 1,639 pulsars)
-* Voice — "Gender Recognition by Voice", primaryobjects:
+* Voice - "Gender Recognition by Voice", primaryobjects:
   https://raw.githubusercontent.com/primaryobjects/voice-gender/master/voice.csv
   (3,168 rows: 1,584 male, 1,584 female)
 
 The script verifies the row/class counts against those known totals,
 then makes the same stratified splits used for the bundled files
 (train 11,991 / test 5,907 for pulsar; train 2,122 / test 1,046 for
-voice; ``random_state=42``). The splits are fresh — the original
+voice; ``random_state=42``). The splits are fresh - the original
 S3 split files are gone, so the exact original row assignments cannot
 be recovered. Column order and names match the original project files
 (target column first).
