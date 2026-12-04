@@ -9,7 +9,7 @@ Run from the repo root::
     python pulsar_star_prediction/train_pulsar.py
 
 Data: HTRU2 (High Time Resolution Universe Survey), UCI Machine Learning
-Repository, https://archive.ics.uci.edu/dataset/372/htru2 — 17,898
+Repository, https://archive.ics.uci.edu/dataset/372/htru2 - 17,898
 candidates, 1,639 real pulsars (9.2%). The bundled CSVs are a stratified
 train/test split (11,991 / 5,907, random_state=42) of the full UCI file;
 see ``scripts/download_data.py`` to reproduce them.
